@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HKU Group 10's chair-mounted posture monitoring and alert prototype, with a one-minute demonstration.">
+  <title>Posture Monitoring and Alert System | HKU Group 10</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="#top">HKU <span>Group 10</span></a>
+      <nav aria-label="Page sections">
+        <a href="#demo">Demo</a>
+        <a href="#system">System design</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="shell hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">IDAT7212 · Mechatronic Systems Engineering</p>
+        <h1 id="title">Sensor-Assisted Ergonomic Posture Monitoring and Alert System</h1>
+        <p class="lede">A chair-mounted prototype that detects slouching and sitting with one leg crossed over the other, then prompts the user with a light or vibration.</p>
+        <a class="primary" href="#demo">View the demo</a>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/prototype.png" alt="The group's prototype with pressure sensors, wiring and controller laid out for assembly." width="720" height="540" fetchpriority="high">
+        <figcaption>Group 10 prototype electronics and sensor wiring</figcaption>
+      </figure>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="eyebrow">One-minute walkthrough</p>
+          <h2 id="demo-heading">System demonstration</h2>
+        </div>
+        <div class="demo-grid">
+          <div class="media">
+            <img class="media-cover" src="assets/demo-cover.png" alt="">
+            <div class="media-message" id="video-placeholder" role="status">
+              <strong>Video coming soon</strong>
+              <span>The demonstration will be available here.</span>
+            </div>
+            <video id="demo-video" controls playsinline preload="none" poster="assets/demo-cover.png" aria-label="Group 10 demonstration video" hidden></video>
+          </div>
+          <ol class="demo-list" aria-label="Demonstration sequence">
+            <li><h3>Slouching detection</h3><p>The user sits upright and then slouches.</p></li>
+            <li><h3>Cross-legged sitting detection</h3><p>The red LED lights when the posture is detected.</p></li>
+            <li><h3>Cross-legged sitting · User scenario</h3><p>The LED and vibration motor activate together.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell system" id="system" aria-labelledby="system-heading">
+      <div class="section-intro">
+        <p class="eyebrow">Chair-mounted sensing</p>
+        <h2 id="system-heading">How the prototype works</h2>
+      </div>
+      <div class="system-grid">
+        <figure class="diagram">
+          <img src="assets/posture.png" alt="Side-by-side diagram of upright and slouched sitting with two backrest distance sensors." loading="lazy" width="1664" height="936">
+          <figcaption>Conceptual illustration of upright and slouched sitting.</figcaption>
+        </figure>
+        <dl class="method">
+          <div><dt>Two backrest distance sensors</dt><dd>The controller compares the difference between the upper- and lower-back readings with a calibrated upright reference. The project example falls from 72 mm upright to 32 mm slouched.</dd></div>
+          <div><dt>Four seat pressure sensors</dt><dd>The controller compares left-side pressure with the total seat reading. In the project example, the left-side share changes from 50% to 72%.</dd></div>
+          <div><dt>ESP32-S3 and feedback</dt><dd>The controller checks that a posture persists before it triggers the reminder. Invalid readings switch the alerts off.</dd></div>
+        </dl>
+      </div>
+      <aside class="next"><h3>Next validation step</h3><p>Test more users and both leg-crossing directions, recording false alarms, missed detections and response time.</p></aside>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell">The University of Hong Kong · IDAT7212 · Group 10</div></footer>
+</body>
+</html>
