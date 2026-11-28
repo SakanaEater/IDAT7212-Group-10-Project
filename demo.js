@@ -1,5 +1,5 @@
 // After adding demo.mp4 beside index.html, set this to "./demo.mp4".
-const demoSource = "";
+const demoSource = "./demo.mp4"
 const video = document.querySelector("#demo-video");
 const status = document.querySelector("#video-placeholder");
 const cover = document.querySelector(".media-cover");
