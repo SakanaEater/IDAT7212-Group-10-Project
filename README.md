@@ -1,6 +1,12 @@
 # Group 10 project website
 
+[Open the Group 10 project website on GitHub Pages](https://sakanaeater.github.io/IDAT7212-Group-10-Project/)
+
 Open `index.html` to preview the English project page locally. All required assets are in this folder. No build command is needed.
+
+## Update the existing website
+
+Copy the updated `index.html`, `styles.css` and `README.md` into the root of the existing repository. Merge the update's `assets` folder into the repository's existing `assets` folder so the new figures and photos are available. Keep your current `demo.js` and `demo.mp4` so your video settings carry over. In GitHub Desktop, commit the changes to the Pages publishing branch and select **Push origin**.
 
 ## Publish with GitHub Desktop on Windows
 

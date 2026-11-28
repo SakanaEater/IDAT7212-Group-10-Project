@@ -24,35 +24,28 @@
         <p class="eyebrow">IDAT7212 · Mechatronic Systems Engineering</p>
         <h1 id="title">Sensor-Assisted Ergonomic Posture Monitoring and Alert System</h1>
         <p class="lede">A chair-mounted prototype that detects slouching and sitting with one leg crossed over the other, then prompts the user with a light or vibration.</p>
-        <a class="primary" href="#demo">View the demo</a>
       </div>
-      <figure class="hero-photo">
-        <img src="assets/prototype.png" alt="The group's prototype with pressure sensors, wiring and controller laid out for assembly." width="720" height="540" fetchpriority="high">
-        <figcaption>Group 10 prototype electronics and sensor wiring</figcaption>
-      </figure>
+      <section class="hero-demo" id="demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">Watch the one-minute demo</h2>
+        <div class="media">
+          <img class="media-cover" src="assets/demo-cover.png" alt="">
+          <div class="media-message" id="video-placeholder" role="status">
+            <strong>Video coming soon</strong>
+            <span>The demonstration will be available here.</span>
+          </div>
+          <video id="demo-video" controls playsinline preload="none" poster="assets/demo-cover.png" aria-label="Group 10 demonstration video" hidden></video>
+        </div>
+      </section>
     </section>
 
-    <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+    <section class="demo-section" aria-labelledby="sequence-heading">
       <div class="shell">
-        <div class="section-intro">
-          <p class="eyebrow">One-minute walkthrough</p>
-          <h2 id="demo-heading">System demonstration</h2>
-        </div>
-        <div class="demo-grid">
-          <div class="media">
-            <img class="media-cover" src="assets/demo-cover.png" alt="">
-            <div class="media-message" id="video-placeholder" role="status">
-              <strong>Video coming soon</strong>
-              <span>The demonstration will be available here.</span>
-            </div>
-            <video id="demo-video" controls playsinline preload="none" poster="assets/demo-cover.png" aria-label="Group 10 demonstration video" hidden></video>
-          </div>
-          <ol class="demo-list" aria-label="Demonstration sequence">
-            <li><h3>Slouching detection</h3><p>The user sits upright and then slouches.</p></li>
-            <li><h3>Cross-legged sitting detection</h3><p>The red LED lights when the posture is detected.</p></li>
-            <li><h3>Cross-legged sitting · User scenario</h3><p>The LED and vibration motor activate together.</p></li>
-          </ol>
-        </div>
+        <h2 id="sequence-heading">What the demo shows</h2>
+        <ol class="demo-list" aria-label="Demonstration sequence">
+          <li><h3>Slouching detection</h3><p>The user sits upright and then slouches.</p></li>
+          <li><h3>Cross-legged sitting detection</h3><p>The red LED lights when the posture is detected.</p></li>
+          <li><h3>Cross-legged sitting · User scenario</h3><p>The LED and vibration motor activate together.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -61,18 +54,66 @@
         <p class="eyebrow">Chair-mounted sensing</p>
         <h2 id="system-heading">How the prototype works</h2>
       </div>
-      <div class="system-grid">
-        <figure class="diagram">
-          <img src="assets/posture.png" alt="Side-by-side diagram of upright and slouched sitting with two backrest distance sensors." loading="lazy" width="1664" height="936">
-          <figcaption>Conceptual illustration of upright and slouched sitting.</figcaption>
-        </figure>
-        <dl class="method">
-          <div><dt>Two backrest distance sensors</dt><dd>The controller compares the difference between the upper- and lower-back readings with a calibrated upright reference. The project example falls from 72 mm upright to 32 mm slouched.</dd></div>
-          <div><dt>Four seat pressure sensors</dt><dd>The controller compares left-side pressure with the total seat reading. In the project example, the left-side share changes from 50% to 72%.</dd></div>
-          <div><dt>ESP32-S3 and feedback</dt><dd>The controller checks that a posture persists before it triggers the reminder. Invalid readings switch the alerts off.</dd></div>
-        </dl>
+      <article class="detection" aria-labelledby="slouch-heading">
+        <h3 id="slouch-heading">3.2.2 Slouching detection</h3>
+        <p>The controller subtracts the lower-back distance from the upper-back distance and compares the result with the upright reference.</p>
+        <div class="system-grid figure-pair">
+          <figure class="diagram">
+            <a href="assets/sensor-placement.png" aria-label="Open the original sensor placement diagram at full size"><img src="assets/sensor-placement.png" alt="The original chair diagram labels the upper and lower distance sensors and the seat pressure sensors." loading="lazy"></a>
+            <figcaption>Original sensor placement.</figcaption>
+          </figure>
+          <figure class="diagram">
+            <a href="assets/posture.png" aria-label="Open the two-point distance illustration at full size"><img src="assets/posture.png" alt="Upright and slouched sitting, with two distance measurements marked in each posture." loading="lazy" width="1664" height="936"></a>
+            <figcaption>Two-point distance illustration.</figcaption>
+          </figure>
+        </div>
+        <p class="example"><strong>Example from the presentation.</strong> Upright: 175 − 103 = 72 mm. Slouched: 120 − 88 = 32 mm.</p>
+        <p>In the baseline rule, the alert starts below 72% of the upright reference for 4 seconds and clears above 78% for 1.5 seconds.</p>
+      </article>
+      <article class="detection" aria-labelledby="pressure-heading">
+        <h3 id="pressure-heading">3.2.3 Cross-legged sitting detection</h3>
+        <div class="system-grid pressure-grid">
+          <figure class="diagram">
+            <a href="assets/seat-pressure.png" aria-label="Open the seat-pressure comparison at full size"><img src="assets/seat-pressure.png" alt="Four seat pressure sensor positions with balanced loading on the left and heavier loading on the left side of the seat in the crossed-leg example." loading="lazy" width="814" height="406"></a>
+            <figcaption>Balanced seat pressure and a left-loaded example.</figcaption>
+          </figure>
+          <div class="detection-copy">
+            <p>Divide the sum of the two left pressure readings by the total of all four. In the project example, the left-side share rises from 50% to 72%.</p>
+            <p class="example">The baseline rule flags a deviation of more than 13 percentage points from 50% for 3 seconds.</p>
+          </div>
+        </div>
+      </article>
+      <article class="detection" aria-labelledby="calibration-heading">
+        <h3 id="calibration-heading">3.2.4 Calibration and invalid readings</h3>
+        <p>Press BOOT while sitting upright to save a 3-second average as the reference. Invalid readings turn both alerts off. A valid reading returns the state to upright.</p>
+      </article>
+    </section>
+
+    <section class="hardware-section" aria-labelledby="hardware-heading">
+      <div class="shell">
+        <div class="section-intro"><h2 id="hardware-heading">Prototype hardware</h2></div>
+        <div class="system-grid figure-pair">
+          <figure class="diagram">
+            <a href="assets/circuit.png" aria-label="Open the circuit diagram at full size"><img src="assets/circuit.png" alt="Circuit schematic showing the ESP32-S3, four pressure sensors, two distance sensors and a red LED." loading="lazy" width="781" height="524"></a>
+            <figcaption>Project circuit diagram. It shows the earlier 10 kΩ pressure-sensor dividers.</figcaption>
+          </figure>
+          <figure class="diagram">
+            <a href="assets/prototype.png" aria-label="Open the prototype wiring photo at full size"><img src="assets/prototype.png" alt="Prototype electronics, sensors and wiring laid out before mounting." loading="lazy"></a>
+            <figcaption>Physical prototype wiring and electronics before mounting.</figcaption>
+          </figure>
+        </div>
+        <div class="system-grid mounted-grid">
+          <figure class="diagram mounted-photo">
+            <a href="assets/mounted-chair.png" aria-label="Open the assembled chair photo at full size"><img src="assets/mounted-chair.png" alt="Assembled prototype chair with four round pressure sensors on the seat and sensor wiring attached to the chair." loading="lazy" width="810" height="961"></a>
+            <figcaption>Sensors and wiring mounted on the prototype chair.</figcaption>
+          </figure>
+          <dl class="method">
+            <div><dt>ESP32-S3 controller</dt><dd>Reads four RX-D4046 pressure sensors at the seat corners and two distance sensors on the backrest. It drives the red LED and vibration motor.</dd></div>
+            <div><dt>Sensor selection</dt><dd>The team moved from ultrasonic to infrared to laser distance sensing. It replaced the FSR 402 with the RX-D4046 and changed the pressure-sensor divider resistor from 10 kΩ to 220 kΩ during hardware iteration.</dd></div>
+            <div><dt>Next validation step</dt><dd>Test more users and both leg-crossing directions. Record false alarms, missed detections and response time.</dd></div>
+          </dl>
+        </div>
       </div>
-      <aside class="next"><h3>Next validation step</h3><p>Test more users and both leg-crossing directions, recording false alarms, missed detections and response time.</p></aside>
     </section>
   </main>
   <footer class="site-footer"><div class="shell">The University of Hong Kong · IDAT7212 · Group 10</div></footer>
